@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viết Lại Câu Lớp 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1a202c;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+        .correct {
+            color: #10b981;
+            font-weight: bold;
+        }
+        .incorrect {
+            color: #ef4444;
+            font-weight: bold;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="container mx-auto p-4 md:p-8 space-y-6">
+
+        <h1 class="text-3xl font-bold text-center text-blue-800">Bài Tập Viết Lại Câu Tiếng Anh Lớp 11</h1>
+        <p class="text-center text-gray-600">Điền câu trả lời của bạn vào ô trống. Nhấn "Kiểm tra tất cả" để xem kết quả.</p>
+
+        <div id="questions-container" class="space-y-6">
+            <!-- Các câu hỏi sẽ được tạo ra bằng JavaScript -->
+        </div>
+
+        <div class="text-center mt-8">
+            <button id="check-all-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300">
+                Kiểm Tra Tất Cả
+            </button>
+        </div>
+
+        <div id="result-container" class="mt-8 card hidden">
+            <h2 class="text-2xl font-bold text-center">Kết Quả</h2>
+            <p id="score" class="text-xl text-center mt-2"></p>
+        </div>
+
+    </div>
+
+    <script>
+        const questions = [
+            // Cấu trúc "Nguyên nhân"
+            {
+                id: 1,
+                original: "Since he was ill, he couldn't go to school.",
+                clues: ["Because", "of", "his"],
+                correctAnswer: "Because of his illness, he couldn't go to school."
+            },
+            {
+                id: 2,
+                original: "They cancelled the match because of the heavy rain.",
+                clues: ["As", "it", "was"],
+                correctAnswer: "As it was raining heavily, they cancelled the match."
+            },
+
+            // Cấu trúc "Tương phản"
+            {
+                id: 3,
+                original: "Although he is rich, he is not happy.",
+                clues: ["Despite", "his", "wealth"],
+                correctAnswer: "Despite his wealth, he is not happy."
+            },
+            {
+                id: 4,
+                original: "Despite working hard, he failed the exam.",
+                clues: ["Even", "though", "he"],
+                correctAnswer: "Even though he worked hard, he failed the exam."
+            },
+
+            // Cấu trúc "Tốn thời gian"
+            {
+                id: 5,
+                original: "It takes me two hours to get to work every day.",
+                clues: ["I", "spend", "two"],
+                correctAnswer: "I spend two hours getting to work every day."
+            },
+            {
+                id: 6,
+                original: "She spends three hours a day practising the piano.",
+                clues: ["It", "takes", "her"],
+                correctAnswer: "It takes her three hours a day to practise the piano."
+            },
+
+            // Cấu trúc "Quá đến nỗi"
+            {
+                id: 7,
+                original: "The box was so heavy that I couldn't lift it.",
+                clues: ["It", "was", "such"],
+                correctAnswer: "It was such a heavy box that I couldn't lift it."
+            },
+            {
+                id: 8,
+                original: "It was such a hot day that we decided to stay at home.",
+                clues: ["The", "day", "was"],
+                correctAnswer: "The day was so hot that we decided to stay at home."
+            },
+
+            // Cấu trúc "Quá đến không thể"
+            {
+                id: 9,
+                original: "The coffee is too hot for me to drink.",
+                clues: ["The", "coffee", "is"],
+                correctAnswer: "The coffee is so hot that I can't drink it."
+            },
+            {
+                id: 10,
+                original: "It was such a difficult question that nobody could answer it.",
+                clues: ["The", "question", "was"],
+                correctAnswer: "The question was too difficult for anyone to answer."
+            },
+
+            // Cấu trúc "Đủ"
+            {
+                id: 11,
+                original: "He is too short to play basketball.",
+                clues: ["He", "is", "not"],
+                correctAnswer: "He is not tall enough to play basketball."
+            },
+            {
+                id: 12,
+                original: "The water is not warm enough to swim.",
+                clues: ["The", "water", "is"],
+                correctAnswer: "The water is too cold to swim."
+            },
+
+            // Cấu trúc "Lần đầu"
+            {
+                id: 13,
+                original: "I have never seen this movie before.",
+                clues: ["This", "is", "the"],
+                correctAnswer: "This is the first time I have seen this movie."
+            },
+            {
+                id: 14,
+                original: "This is the first time she has been to London.",
+                clues: ["She", "has", "never"],
+                correctAnswer: "She has never been to London before."
+            },
+
+            // Cấu trúc "Bắt đầu"
+            {
+                id: 15,
+                original: "She started learning French two years ago.",
+                clues: ["She", "has", "been"],
+                correctAnswer: "She has been learning French for two years."
+            },
+            {
+                id: 16,
+                original: "He has not visited his hometown since 2018.",
+                clues: ["The", "last", "time"],
+                correctAnswer: "The last time he visited his hometown was in 2018."
+            },
+
+            // Cấu trúc "Mãi đến khi"
+            {
+                id: 17,
+                original: "He didn't return home until midnight.",
+                clues: ["It", "was", "not"],
+                correctAnswer: "It was not until midnight that he returned home."
+            },
+            {
+                id: 18,
+                original: "I didn't recognize him until he took off his hat.",
+                clues: ["Not", "until", "he"],
+                correctAnswer: "Not until he took off his hat did I recognize him."
+            },
+
+            // Cấu trúc "Thích gì hơn"
+            {
+                id: 19,
+                original: "I prefer coffee to tea.",
+                clues: ["I", "would", "rather"],
+                correctAnswer: "I would rather drink coffee than tea."
+            },
+            {
+                id: 20,
+                original: "They would rather stay at home than go out.",
+                clues: ["They", "prefer", "staying"],
+                correctAnswer: "They prefer staying at home to going out."
+            }
+        ];
+
+        const questionsContainer = document.getElementById('questions-container');
+        const checkAllBtn = document.getElementById('check-all-btn');
+        const resultContainer = document.getElementById('result-container');
+        const scoreElement = document.getElementById('score');
+
+        // Hàm tạo và hiển thị các câu hỏi
+        function renderQuestions() {
+            questionsContainer.innerHTML = '';
+            questions.forEach(q => {
+                const questionCard = document.createElement('div');
+                questionCard.classList.add('card', 'space-y-4');
+                questionCard.innerHTML = `
+                    <div>
+                        <p class="text-lg font-semibold">Câu ${q.id}:</p>
+                        <p class="text-gray-700 italic">"${q.original}"</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Gợi ý: ${q.clues.join(', ')}</p>
+                    </div>
+                    <div>
+                        <label for="answer-${q.id}" class="block text-sm font-medium text-gray-700">Viết lại câu:</label>
+                        <input type="text" id="answer-${q.id}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2 border">
+                    </div>
+                    <div id="feedback-${q.id}" class="hidden text-sm mt-2">
+                        <p class="font-medium">Đáp án đúng: <span class="correct-answer-text"></span></p>
+                    </div>
+                `;
+                questionsContainer.appendChild(questionCard);
+            });
+        }
+
+        // Hàm kiểm tra tất cả câu trả lời và tính điểm
+        function checkAnswers() {
+            let correctCount = 0;
+            questions.forEach(q => {
+                const input = document.getElementById(`answer-${q.id}`);
+                const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+                const correctAnswerSpan = feedbackDiv.querySelector('.correct-answer-text');
+
+                const userAnswer = input.value.trim().replace(/\.$/, '').toLowerCase();
+                const correctAnswer = q.correctAnswer.trim().replace(/\.$/, '').toLowerCase();
+
+                feedbackDiv.classList.remove('hidden');
+                correctAnswerSpan.textContent = q.correctAnswer;
+
+                if (userAnswer === correctAnswer) {
+                    input.classList.remove('border-red-500');
+                    input.classList.add('border-green-500');
+                    input.style.backgroundColor = '#d1fae5';
+                    correctCount++;
+                } else {
+                    input.classList.remove('border-green-500');
+                    input.classList.add('border-red-500');
+                    input.style.backgroundColor = '#fee2e2';
+                }
+            });
+
+            // Hiển thị kết quả
+            resultContainer.classList.remove('hidden');
+            scoreElement.textContent = `Bạn đã làm đúng ${correctCount} trên ${questions.length} câu.`;
+        }
+
+        // Gán sự kiện cho nút "Kiểm tra"
+        checkAllBtn.addEventListener('click', checkAnswers);
+
+        // Khởi tạo trang web
+        window.onload = renderQuestions;
+
+    </script>
+</body>
+</html>
